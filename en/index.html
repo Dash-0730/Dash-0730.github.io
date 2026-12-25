@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="王心怡，山东财经大学智能会计专业大三学生。关于、学习与 Julia 学习笔记。">
+  <meta name="author" content="王心怡">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>About · Xinyi Wang</title>
+</head>
+<body>
+  <header class="site-header">
+  <div class="inner header-inner">
+    <a class="brand" href="/">王心怡</a>
+
+    <nav class="nav" aria-label="主导航">
+      <div class="nav-links">
+        <a href="/">首页</a>
+        <a href="/about/">关于</a>
+        <a href="/study/">学习</a>
+        <a href="/notes/">笔记</a>
+        <a href="/contact/">联系</a>
+      </div>
+      <div class="nav-actions">
+        <a class="pill pill-gh" href="https://github.com/Dash-0730" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          GitHub
+        </a>
+        <a class="pill pill-lang" href="/en/" id="lang-toggle">EN</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Content appended here -->
+<div class="franklin-content"><p>
+<div class="hero" id="top">
+  <div class="hero-main">
+    <p class="hero-kicker">Shandong University of Finance and Economics</p>
+    <h1>Xinyi Wang</h1>
+    <p class="hero-role">Intelligent Accounting · Junior Undergraduate</p>
+    <p class="hero-intro">
+       Hi, I&#39;m Wang Xinyi, a junior majoring in Intelligent Accounting at Shandong University       of Finance and Economics &#40;Jinan, China&#41;. I&#39;m interested in accounting information systems,       financial data analysis, and using Julia to turn classroom formulas into reproducible notes.       This site is built with Julia and Franklin.jl; the Julia code blocks are executed at build time. 
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/">切换到中文主页</a>
+      <a class="btn btn-ghost" href="/notes/">Julia Notes</a>
+    </div>
+  </div>
+  <aside class="profile-card">
+    <div class="pc-title">Profile</div>
+    <dl>
+      <div class="pc-row"><dt>Name</dt><dd>Xinyi Wang</dd></div>
+      <div class="pc-row"><dt>University</dt><dd>SUFE</dd></div>
+      <div class="pc-row"><dt>Major</dt><dd>Intelligent Accounting</dd></div>
+      <div class="pc-row"><dt>Year</dt><dd>Junior</dd></div>
+      <div class="pc-row"><dt>Location</dt><dd>Jinan, China</dd></div>
+    </dl>
+  </aside>
+</div>
+
+<div class="sec-title">
+  <h2>Notes</h2>
+  <span class="rule"></span>
+  <span class="sec-num">03</span>
+</div>
+<p class="sec-sub">Julia notes for accounting students — compounding &amp; depreciation, missing-value logic, and ledger aggregation.</p>
+ <a class="card" href="/notes/compound-depreciation/">
+  <div class="card-date">2026-12-25</div>
+  <h3>复利与折旧：用 Julia 做智能会计计算</h3>
+  <p>从年金终值到直线法折旧，用几行 Julia 代码把会计公式变成可复算的结果。</p>
+</a>
+<a class="card" href="/notes/missing-logic/">
+  <div class="card-date">2026-12-25</div>
+  <h3>missing 的三值逻辑：会计数据清洗的陷阱</h3>
+  <p>缺失值在比较与聚合中的传播规则，以及 coalesce / skipmissing 的正确用法。</p>
+</a>
+<a class="card" href="/notes/ledger-aggregate/">
+  <div class="card-date">2026-12-25</div>
+  <h3>从流水到汇总：Julia 字典与分组聚合</h3>
+  <p>不依赖第三方包，用 Dict 与列表推导完成一笔简易账目分类汇总。</p>
+</a>
+</p>
+</div><!-- CONTENT ENDS HERE -->
+<section class="contact" id="contact">
+  <div class="inner">
+    <div class="sec-title">
+      <h2>联系</h2>
+      <span class="rule"></span>
+      <span class="sec-num">05</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p>学术交流、课程项目或 Julia 学习讨论，欢迎通过 GitHub 主页或邮件留言，我会尽快回复。</p>
+        <a class="contact-btn" href="https://github.com/Dash-0730" target="_blank" rel="noopener">github.com/Dash-0730</a>
+      </div>
+      <div class="contact-right">
+        <div class="info-row">
+          <span class="info-label">单位</span>
+          <span class="info-value">山东财经大学 · 中国济南</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">专业</span>
+          <span class="info-value">智能会计 · 本科大三</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">CODE</span>
+          <span class="info-value"><a href="https://github.com/Dash-0730" target="_blank" rel="noopener">github.com/Dash-0730</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">NOTE</span>
+          <span class="info-value">Julia · 智能会计 · 学习笔记</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bottom-bar">
+  <div class="inner bottom-inner">
+    <span>© 2026 王心怡 · Built with Julia &amp; Franklin.jl</span>
+    <a href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem('wxinyi-theme'); } catch (e) {}
+    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      if (dark) root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', 'dark');
+      try { localStorage.setItem('wxinyi-theme', dark ? 'light' : 'dark'); } catch (e) {}
+    });
+
+    var path = location.pathname.replace(/\/index\.html$/, '/');
+    document.querySelectorAll('.nav-links a').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (href === '/' ? path === '/' || path === '/index.html' : path.indexOf(href) === 0) {
+        a.classList.add('active');
+      }
+    });
+
+    var lang = document.getElementById('lang-toggle');
+    if (lang && path.indexOf('/en/') === 0) {
+      lang.textContent = '中文';
+      lang.setAttribute('href', '/');
+    }
+  })();
+</script>
+</body>
+</html>
