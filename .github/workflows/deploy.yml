@@ -1,0 +1,60 @@
+name: Build and Deploy (Franklin.jl)
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Julia
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+
+      - name: Cache Julia packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.julia/packages
+          key: julia-franklin-${{ runner.os }}-${{ hashFiles('**/Project.toml') }}
+          restore-keys: julia-franklin-${{ runner.os }}-
+
+      - name: Build site with Franklin.jl
+        run: |
+          julia -e '
+            using Pkg; Pkg.add(["Franklin", "NodeJS"]);
+            using NodeJS; run(`$(npm_cmd()) install highlight.js`);
+            using Franklin; optimize(minify=false)'
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload generated site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: __site
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
