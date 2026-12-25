@@ -1,42 +1,49 @@
-# 用法（在 PowerShell 中）：
-#   $env:GITHUB_TOKEN = "你的 Personal Access Token"
-#   .\deploy.ps1 -Username "你的GitHub用户名" -Email "你的邮箱@example.com"
+# 更新并部署个人主页（Franklin -> gh-pages）
+# 用法（PowerShell）：
+#   $env:GITHUB_TOKEN = "你的 Personal Access Token（需 repo 权限）"
+#   .\deploy.ps1 -JuliaExe "C:\path\to\julia.exe"
 # 说明：令牌只用于本次推送，不会写入 .git/config 或任何仓库文件。
 param(
-    [Parameter(Mandatory = $true)][string]$Username,
-    [Parameter(Mandatory = $true)][string]$Email
+    [string]$JuliaExe = "julia",
+    [string]$Username = "Dash-0730"
 )
 
 $ErrorActionPreference = "Stop"
 $token = $env:GITHUB_TOKEN
 if (-not $token) { throw "请先设置环境变量 GITHUB_TOKEN" }
 
-$repo = "$Username.github.io"
-$url  = "https://github.com/$Username/$repo.git"
+$siteDir = $PSScriptRoot
+$pushUrl = "https://x-access-token:$token@github.com/$Username/$Username.github.io.git"
 
-# 同步 config.md 中的 github_user
-$configPath = Join-Path $PSScriptRoot "config.md"
-$config = Get-Content $configPath -Raw -Encoding utf8
-$config = [regex]::Replace($config, '@def github_user\s*=\s*"[^"]*"', "@def github_user = `"$Username`"")
-Set-Content -Path $configPath -Value $config -Encoding utf8 -NoNewline
-
-if (-not (Test-Path (Join-Path $PSScriptRoot ".git"))) {
-    git init
-}
-git config user.name "王心怡"
-git config user.email $Email
-git checkout -B main 2>$null
-git add -A
-git commit -m "Build personal homepage with Julia Franklin" 2>$null
-
-# 用带令牌的临时 URL 推送，然后立即还原为不含令牌的远程地址
-git remote remove origin 2>$null
-git remote add origin "https://x-access-token:$token@github.com/$Username/$repo.git"
+# 1. 用 Julia Franklin 重新构建 __site
+Push-Location $siteDir
 try {
-    git push -u origin main --force
+    & $JuliaExe -e 'using Franklin; optimize(minify=false)'
+    if ($LASTEXITCODE -ne 0) { throw "Franklin 构建失败" }
+
+    # 2. 推送源码到 main
+    git add -A
+    git commit -m "Update Franklin source" 2>$null
+    git -c http.sslVerify=false push $pushUrl main
+
+    # 3. 把 __site 内容推送到 gh-pages
+    $tmp = Join-Path $env:TEMP "wxinyi-ghpages"
+    if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
+    New-Item -ItemType Directory -Path $tmp | Out-Null
+    Copy-Item -Path (Join-Path $siteDir "__site\*") -Destination $tmp -Recurse -Force
+    Push-Location $tmp
+    try {
+        git init -b gh-pages -q
+        git config user.name "王心怡"
+        git config user.email "$Username@users.noreply.github.com"
+        git add -A
+        git commit -m "Deploy Julia Franklin site" -q
+        git -c http.sslVerify=false push $pushUrl gh-pages --force
+    } finally {
+        Pop-Location
+    }
 } finally {
-    git remote set-url origin $url
+    Pop-Location
 }
 
-Write-Output "已推送到 $url"
-Write-Output "请在 GitHub 仓库 Settings -> Pages -> Source 选择 GitHub Actions，等待约 1-2 分钟后访问 https://$Username.github.io/"
+Write-Output "已更新并部署到 https://$Username.github.io/"
